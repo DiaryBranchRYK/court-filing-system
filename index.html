@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Filing System</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-color: #f4f4f4; /* Match your app background */
+            display: flex;
+            justify-content: center;
+        }
+        /* The container for the iframe */
+        #app-container {
+            width: 100%;
+            max-width: 800px; /* Optional: Limits width on big screens */
+            min-height: 100vh;
+        }
+        iframe {
+            width: 100%;
+            border: none;
+            overflow: hidden;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <iframe id="myFrame" src="https://script.google.com/macros/s/AKfycbylAsi3rYaBoud36FWX4SEG0EpbaDv0zjFBuss2qFgnIg_wdE3AGPV_mHcuK7jbR3ZY/exec" scrolling="no"></iframe>
+    </div>
+
+    <script>
+        // Listen for message from the App
+        window.addEventListener('message', function(e) {
+            // Check if the message contains frameHeight
+            if (e.data && e.data.frameHeight) {
+                // Add a little buffer (20px) to prevent tiny scrollbars
+                var newHeight = e.data.frameHeight + 30;
+                document.getElementById('myFrame').style.height = newHeight + 'px';
+            }
+        });
+    </script>
+
+</body>
+</html>
